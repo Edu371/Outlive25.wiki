@@ -15,8 +15,8 @@ Outlive25 é uma remasterização do clássico jogo de estratégia em tempo real
 * [Outlive.dat](./Outlive.dat)
 
 ## External Tools
-* [Web HexEditor](https://hexed.it/)
 * [HexEditor](https://imhex.werwolv.net/)
+* [HexEditor(Web)](https://hexed.it/)
 * [RawPixelsViewer](https://vic4key.github.io/rawpixels_net/)
 * [FFmpeg](https://ffmpeg.org/)
 * [Audacity](https://www.audacityteam.org/)
