@@ -15,6 +15,7 @@ Sections (44 bytes):
   36-39: Compressed_size
   40-43: Uncompressed_size
 ```
+**Sections are padded to be multiples of 1MB**
 
 **Header.py** output:  
 <pre>
