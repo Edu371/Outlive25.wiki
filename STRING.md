@@ -1,4 +1,4 @@
-## [STRING_*], [STRING_MENU_*], [LOAD_STRING_*] and [MAPED_STRING_*]
+## [STRING_\*], [STRING_MENU_\*], [LOAD_STRING_\*] and [MAPED_STRING_\*]
 
 ### Header
 ```
