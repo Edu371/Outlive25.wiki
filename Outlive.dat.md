@@ -23,15 +23,15 @@ Sections (44 bytes):
 [GUARD_MSK]              53477376    30764       30764
 <a href="./STRING">[STRING_01]</a>              54525952    21175       21175
 [MOVE]                   55574528    6046        6046
-[SOUND_BATTLE]           56623104    152076362   162230172
-[SOUND_01]               209715200   26023850    27549468
+<a href="./SOUND">[SOUND_BATTLE]</a>           56623104    152076362   162230172
+<a href="./SOUND">[SOUND_01]</a>               209715200   26023850    27549468
 [HELP_01]                235929600   40880       40880
 [HELP_KEY_01]            236978176   1708        1708
 [MARKET]                 238026752   200         200
 [INTELLIGENCE]           239075328   428         428
 [SIMBOLO]                240123904   8772        8772
 <a href="./STRING">[STRING_02]</a>              241172480   18309       18309
-[SOUND_02]               242221056   23765208    25781472
+<a href="./SOUND">[SOUND_02]</a>               242221056   23765208    25781472
 [HELP_02]                266338304   37959       37959
 [HELP_KEY_02]            267386880   1471        1471
 [GRAPH_SPR_2X]           268435456   106245643   165404532
@@ -57,7 +57,7 @@ Sections (44 bytes):
 <a href="./GRAPH_MENU">[GRAPH_MENU_TELA_19]</a>     471859200   2104509     6912064
 <a href="./GRAPH_MENU">[GRAPH_MENU_TELA_20]</a>     475004928   2314987     6912064
 <a href="./GRAPH_MENU">[GRAPH_MENU_TELA_21]</a>     478150656   2793390     6912064
-[SOUND_MENU]             481296384   12429606    12429606
+<a href="./SOUND">[SOUND_MENU]</a>             481296384   12429606    12429606
 [CONST_MENU]             493879296   1096        1096
 [HOT_MENU_01]            494927872   85163       85163
 <a href="./STRING">[STRING_MENU_01]</a>         495976448   9846        9846
