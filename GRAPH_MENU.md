@@ -10,12 +10,12 @@ Section (32 bytes):
     4-7:   Width
     8-11:  Height
     12-15: BPP
-    16-19: Id
+    16-19: Sub_section Index
     20-23: Sub_sections (Columns * Rows )
     24-27: Columns 
     28-31: Rows 
 Subsection (20 bytes):
-    0-3:   Id
+    0-3:   Section ID
     4-7:   X
     8-11:  Y
     12-15: Width
