@@ -34,8 +34,8 @@
 0-95:    text_portuguese
 96-191:  text_english
 192-195: Screen id
-196-199: unk
-200-203: unk
+196-199: SubSection_id (menu frame)
+200-203: SubSection_id (menu glass)
 204-207: unk
 208-211: unk
 ```
