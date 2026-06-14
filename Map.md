@@ -1,5 +1,6 @@
 > Work in Progress
 
+### Header (5880 bytes)
 ```
 0-3: Magic ("O25") [4F 32 35 00]
 4-19: HASH (MD5 + SALT)
@@ -53,4 +54,32 @@
 1528-2295: MAP_DESCRIPTION
 2296-2423: MAP_NAME         (ENGLISH)
 2424-3192: MAP_DESCRIPTION  (ENGLISH)
+```
+
+### Player (464 bytes)
+```
+```
+
+### Terrain ((Width * Height * 2) bytes)
+
+### UNKNOWN (50832 bytes)
+
+### Heróis (320 bytes) (8 Heróis)
+```
+Herói (40 bytes)
+    0-1:   Name_string_id
+    2-3:   Dano1
+    4-5:   Dano2
+    6-7:   Max_HP
+    8:     Color
+    9:     Armor
+    10:    Attack_range
+    11:    Raio de visão
+    12:    Ícone
+    13-20: SoundSet1 (8 sons, 1 byte cada) (interação)
+    21-28: SoundSet2 (8 sons, 1 byte cada) (movimentação)
+    29-36: SoundSet3 (8 sons, 1 byte cada) (ataque)
+    37:    SoundSet1_amount
+    38:    SoundSet2_amount
+    39:    SoundSet3_amount
 ```
