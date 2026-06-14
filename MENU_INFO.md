@@ -12,7 +12,7 @@
 4-7:   cut_left ?
 8-11:  cut_right ?
 12-15: cut_top    (pixels cut from top = cut_top - 1)
-16-19: cut_bottom ?
+16-19: animation_amount
 20-23: anim1_section_id
 24-27: anim2_section_id
 28-31: anim1_frame_count
