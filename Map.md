@@ -62,6 +62,28 @@
 
 ### Players (464 bytes * Teams_Amount)
 ```
+0-3: Tipo (0=Player, 1=Bot)
+4-7: Raça (0=Humano, 1=Robô)
+8-11: Cor
+12-15: Unknown
+16-19: Créditos Iniciais
+20-23: Posição inicial x
+24-27: Posição inicial y
+28-31: Unknown
+32-35: Jogador Oculto (0=oculto, 1=normal)
+36-67: Unknown
+68-75: Diplomacia (1 byte por player, 0=Inimigo, 1=Neutro, 2=Aliado)
+76-331: Pesquisas (1 byte por pesquisa, 0=Não Pesquisada, 1=Pesquisada, FF=Desativada)
+332-335: Objectives_amount
+Objective(4 bytes):
+    0: flags (starting at least significant bit)
+        bit0: enabled
+        bit1: 
+        bit2: optional
+        bit3: show on briefing
+        bit4-7: color
+    1-2: icon
+    3: 
 ```
 
 ### Heróis (320 bytes) (8 Heróis)
