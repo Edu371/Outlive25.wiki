@@ -36,6 +36,6 @@
 192-195: Screen id
 196-199: SubSection_id (menu frame)
 200-203: SubSection_id (menu glass)
-204-207: unk
-208-211: unk
+204-207: text_x (real_text_x = 116 + text_x  * 2.25)
+208-211: text_y (real_text_y = text_y  * 2.25)
 ```
