@@ -8,7 +8,7 @@
 28-43: UNK (HASH OR TIMESTAMP)
 44-59: PASSWORD
 60-63: FILE_SIZE
-64-67: UNK
+64-67: HEADER_SIZE (5880)
 68-71: UNK (AUDIO ???)
 72-75: WIDTH
 76-79: HEIGHT
@@ -22,7 +22,7 @@
 108-111: Tela de Créditos após a animação final
 112-115: Protected (0 = No, 1 = Yes) (Campaign Maps are Protected)
 116-120: UNK
-120-123: HEADER_SIZE
+120-123: UNK
 124-127: AUDIO_SIZE
 128-131: Size (Without Audio and Header)
 132-135: AUDIO_OFFSET
