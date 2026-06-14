@@ -2,10 +2,10 @@
 
 ```
 0-3: Magic ("O25") [4F 32 35 00]
-4-19: UNK (HASH OR TIMESTAMP)
+4-19: HASH (MD5 + SALT)
 20-23: VERSION ("1.00")
 24-27: EMPTY
-28-43: UNK (HASH OR TIMESTAMP)
+28-43: UNK (HASH ?)
 44-59: PASSWORD
 60-63: FILE_SIZE
 64-67: HEADER_SIZE (5880)
@@ -22,9 +22,9 @@
 108-111: Tela de Créditos após a animação final
 112-115: Protected (0 = No, 1 = Yes) (Campaign Maps are Protected)
 116-120: UNK
-120-123: UNK
+120-123: STRINGS_SIZE
 124-127: AUDIO_SIZE
-128-131: Size (Without Audio and Header)
+128-131: Size (Without Audio and Strings)
 132-135: AUDIO_OFFSET
 136-139: UNK
 140-143: UNK
@@ -48,4 +48,9 @@
 492-495: Taxa de Surgimento no Mercado (Transportador)
 496-499: Taxa de Surgimento no Mercado (Helicóptero)
 500-503: Taxa de Surgimento no Mercado (Caça)
+504-1399: UNK
+1400-1527: MAP_NAME
+1528-2295: MAP_DESCRIPTION
+2296-2423: MAP_NAME         (ENGLISH)
+2424-3192: MAP_DESCRIPTION  (ENGLISH)
 ```
