@@ -56,13 +56,13 @@
 2424-3192: MAP_DESCRIPTION  (ENGLISH)
 ```
 
-### Player (464 bytes)
-```
-```
+### UNKNOWN (50832 bytes)
 
 ### Terrain ((Width * Height * 2) bytes)
 
-### UNKNOWN (50832 bytes)
+### Players (464 bytes * Teams_Amount)
+```
+```
 
 ### Heróis (320 bytes) (8 Heróis)
 ```
