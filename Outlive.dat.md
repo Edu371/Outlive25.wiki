@@ -19,7 +19,7 @@ Sections (44 bytes):
 
 **Header.py** output in version 2.26.0608:  
 <pre>
-[GRAPH_SPR]             65536       52879574   75595420
+<a href="./Sprite">[GRAPH_SPR]</a>             65536       52879574   75595420
 [GUARD_MSK]             53477376    30764      30764
 <a href="./STRING">[STRING_01]</a>             54525952    21175      21175
 [MOVE]                  55574528    6046       6046
@@ -34,7 +34,7 @@ Sections (44 bytes):
 <a href="./SOUND">[SOUND_02]</a>              242221056   23765208   25781472
 [HELP_02]               266338304   37959      37959
 [HELP_KEY_02]           267386880   1471       1471
-[GRAPH_SPR_2X]          268435456   106245451  165404212
+<a href="./Sprite">[GRAPH_SPR_2X]</a>          268435456   106245451  165404212
 <a href="./GRAPH_MENU">[GRAPH_MENU]</a>            375390208   36071585   115243788
 <a href="./GRAPH_MENU">[GRAPH_MENU_TELA_1]</a>     412090368   921664     921664
 <a href="./GRAPH_MENU">[GRAPH_MENU_TELA_2]</a>     413138944   3009892    6912064
