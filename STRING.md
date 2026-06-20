@@ -1,4 +1,5 @@
 ## [STRING_\*], [STRING_MENU_\*], [LOAD_STRING_\*] and [MAPED_STRING_\*]
+Charset UTF-8
 
 ### Header
 ```
