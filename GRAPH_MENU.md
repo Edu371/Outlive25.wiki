@@ -1,4 +1,4 @@
-## [GRAPH_MENU], [GRAPH_MENU_TELA_*], [LOAD_GRAPH] and [GRAPH_INT_HUM]
+## [GRAPH_MENU], [GRAPH_MENU_TELA_*], [LOAD_GRAPH] and [GRAPH_INT_\*]
 
 ### Header
 ```
