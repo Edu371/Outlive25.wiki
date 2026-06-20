@@ -99,7 +99,7 @@ Sections (44 bytes):
 <a href="./Map">[MAP_COOP04B]</a>           1179648000  15529464   16699307
 <a href="./Map">[MAP_COOP05]</a>            1195376640  23208004   25186138
 <a href="./Map">[MAP_COOP06]</a>            1219493888  15589807   17036955
-[GRAPH_CREDITS]         1235222528  11738503   18328212
+<a href="./Sprite">[GRAPH_CREDITS]</a>         1235222528  11738503   18328212
 [CREDITS_INFO_01]       1247805440  79025      79025
 [HOT_MENU_02]           1248854016  85130      85130
 <a href="./STRING">[STRING_MENU_02]</a>        1249902592  8662       8662
