@@ -12,5 +12,5 @@ Sections (84 Bytes):
     4-7:   Font_size     (inverted)
     8-11:  Color
     64-67: Ammount of lines
-    76-79: Image_id (Real_Image_id  = Image_id / 6)
+    76-79: Image_id
 ```
