@@ -100,10 +100,10 @@ Sections (44 bytes):
 <a href="./Map">[MAP_COOP05]</a>            1195376640  23208004   25186138
 <a href="./Map">[MAP_COOP06]</a>            1219493888  15589807   17036955
 <a href="./Sprite">[GRAPH_CREDITS]</a>         1235222528  11738503   18328212
-[CREDITS_INFO_01]       1247805440  79025      79025
+<a href="./Credits">[CREDITS_INFO_01]</a>       1247805440  79025      79025
 <a href="./HOT">[HOT_MENU_02]</a>           1248854016  85130      85130
 <a href="./STRING">[STRING_MENU_02]</a>        1249902592  8662       8662
-[CREDITS_INFO_02]       1250951168  78752      78752
+<a href="./Credits">[CREDITS_INFO_02]</a>       1250951168  78752      78752
 [INFOTIPO_01]           1251999744  591875     591875
 [INFOTIPO_02]           1253048320  591875     591875
 <a href="./GRAPH_MENU">[LOAD_GRAPH]</a>            1254096896  20504105   56064428
