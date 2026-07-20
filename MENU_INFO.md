@@ -8,10 +8,10 @@
 
 ### Screen (76 bytes)
 ```
-0-3:   unk        (-1 = LOAD_GRAPH, 0=GRAPH_MENU_TELA)
-4-7:   cut_left ?
-8-11:  cut_right ?
-12-15: cut_top    (pixels cut from top = cut_top - 1)
+0-3:   image_id        (-1 = LOAD_GRAPH, 0=GRAPH_MENU_TELA)
+4-7:   unk ?
+8-11:  anchor_x
+12-15: anchor_y
 16-19: animation_amount
 20-23: anim1_section_id
 24-27: anim2_section_id
@@ -39,3 +39,135 @@
 204-207: text_x (real_text_x = 240 + text_x  * 2.25) (Center alignment)
 208-211: text_y (real_text_y = text_y  * 2.25)
 ```
+## Formula de Redimencionamento
+
+A fórmula que a função usa para calcular a **escala (`Scale`)** e os **deslocamentos (`OffsetX`, `OffsetY`)** é um sistema de **adaptação dinâmica de Aspect Ratio** (Proporção de Tela).
+
+O objetivo do código é garantir que o fundo preencha ou se ajuste à tela do jogador sem distorcer as imagens originais, seja em monitores $4:3$, $16:10$ ou $16:9 / \text{Ultrawide}$.
+
+---
+
+### 1. Variáveis de Entrada da Fórmula
+
+| Variável no Código | Nome Amigável | Descrição |
+| --- | --- | --- |
+| `iVar1` / `fVar10` | $W_{screen}$ | Largura da resolução atual da tela |
+| `iVar2` / `fVar11` | $H_{screen}$ | Altura da resolução atual da tela |
+| `iVar3` | $W_{img}$ | Largura nativa da imagem de fundo |
+| `iVar6` | $H_{img}$ | Altura nativa da imagem de fundo |
+| `offset +0x8` | $Anchor_X$ | Ponto de ancoragem horizontal da imagem no arquivo de metadados |
+| `offset +0xC` | $Anchor_Y$ | Ponto de ancoragem vertical da imagem no arquivo de metadados |
+
+Calcula-se o **Aspect Ratio da Tela**:
+
+
+$$AR = \frac{W_{screen}}{H_{screen}}$$
+
+---
+
+### 2. Caso 1: Imagem Nativa em $16:10$ ($W_{img} \times 10 = H_{img} \times 16$)
+
+Esta é a ramificação principal para imagens widescreen. A fórmula varia de acordo com o $AR$ da tela do jogador:
+
+#### A) Tela Widescreen Padrão ($AR = 1.6 \implies 16:10$)
+
+A imagem casa perfeitamente com a proporção nativa.
+
+* $$\text{Scale} = \frac{W_{screen}}{W_{img}}$$
+
+
+* $$\text{OffsetX} = 0$$
+
+
+* $$\text{OffsetY} = 0$$
+
+
+
+#### B) Tela 16:9 ($1.6 < AR \le 1.777$)
+
+A tela é mais "larga" do que a imagem $16:10$.
+
+* $$\text{Scale} = \frac{W_{screen}}{W_{img}}$$
+
+
+* $$\text{OffsetX} = 0$$
+
+
+* $$\text{OffsetY} = \left\lfloor 0.5 - Anchor_Y \times \text{Scale} \times (AR - 1.6) \times 5.625 \right\rfloor$$
+
+
+
+> Nota: $5.625 = 90.0 \times 0.0625$. É uma interpolação vertical para não cortar partes cruciais da imagem.
+
+#### C) Tela Ultrawide ($AR > 1.777$)
+
+A tela é extremamente larga.
+
+* $$\text{Scale} = \frac{H_{screen}}{W_{img} \times 0.5625}$$
+
+
+
+> Nota: $0.5625 = \frac{9}{16}$. O jogo calcula a escala baseando-se na equivalência $16:9$.
+
+* $$\text{OffsetX} = \left\lfloor \frac{W_{screen} - W_{img} \times \text{Scale}}{2} + 0.5 \right\rfloor \quad \text{(Centralizado)}$$
+
+
+* $$\text{OffsetY} = \left\lfloor 0.5 - Anchor_Y \times \text{Scale} \right\rfloor$$
+
+
+
+#### D) Tela "Quadrada" / 4:3 antiga ($AR \le 1.333$)
+
+* $$\text{Scale} = \frac{W_{screen}}{\frac{4}{3} \times H_{img}}$$
+
+
+* $$\text{OffsetX} = \left\lfloor 0.5 - Anchor_X \times \text{Scale} \right\rfloor$$
+
+
+* $$\text{OffsetY} = \left\lfloor \frac{H_{screen} - H_{img} \times \text{Scale}}{2} + 0.5 \right\rfloor \quad \text{(Centralizado)}$$
+
+
+
+---
+
+### 3. Caso 2: Imagem Nativa em $4:3$ ($W_{img} \times 3 = H_{img} \times 4$)
+
+Esta ramificação é usada quando a imagem original do jogo foi desenhada para resoluções antigas ($640 \times 480$ ou $800 \times 600$).
+
+#### A) Jogando em Monitor Widescreen ($AR \ge 1.6$)
+
+* $$\text{Scale} = \frac{H_{screen}}{W_{img} \times 0.625}$$
+
+
+
+> Nota: $$0.625 = \frac{10}{16}$$.
+
+* $$\text{OffsetX} = \left\lfloor \frac{W_{screen} - W_{img} \times \text{Scale}}{2} + 0.5 \right\rfloor \quad \text{(Centraliza horizontalmente)}$$
+
+
+* $$\text{OffsetY} = \left\lfloor 0.5 - Anchor_Y \times \text{Scale} \right\rfloor$$
+
+
+
+#### B) Jogando em Monitor $4:3$ Padrão ($AR \le 1.333$)
+
+* $$\text{Scale} = \frac{W_{screen}}{640.0}$$
+
+
+* $$\text{OffsetX} = 0$$
+
+
+* $$\text{OffsetY} = \left\lfloor \frac{H_{screen} - (\text{Scale} \times 480.0)}{2} + 0.5 \right\rfloor \quad \text{(Centraliza verticalmente)}$$
+
+
+
+---
+
+### Resumo do Funcionamento
+
+> **A regra geral que a engine aplica:**
+> 1. A adição de `+ 0.5` antes de converter para `int` nada mais é do que o operador de **arredondamento matemático** `round()`.
+> 2. Se a imagem for mais estreita que a tela, ela calcula $\text{OffsetX} = \frac{W_{screen} - W_{scaled}}{2}$ para **centralizar nas laterais** (Pillarbox).
+> 3. Se a imagem for mais alta que a tela, ela usa o ponto $Anchor_Y$ da imagem para decidir **quanto da parte superior/inferior cortar** (Pan & Scan).
+> 
+>
