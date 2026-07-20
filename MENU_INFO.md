@@ -8,13 +8,13 @@
 
 ### Screen (76 bytes)
 ```
-0-3:   image_id        (-1 = LOAD_GRAPH, 0=GRAPH_MENU_TELA)
+0-3:   image_id          (-1 = LOAD_GRAPH, 0=GRAPH_MENU_TELA)
 4-7:   unk ?
 8-11:  anchor_x
 12-15: anchor_y
 16-19: animation_amount
-20-23: anim1_section_id
-24-27: anim2_section_id
+20-23: anim1_subsection_id  (GRAPH subsection)
+24-27: anim2_subsection_id  (GRAPH subsection)
 28-31: anim1_frame_count
 32-35: anim2_frame_count
 36-39: anim1_fps
