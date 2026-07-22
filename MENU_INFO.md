@@ -49,14 +49,14 @@ O objetivo do código é garantir que o fundo preencha ou se ajuste à tela do j
 
 ### 1. Variáveis de Entrada da Fórmula
 
-| Variável no Código | Nome Amigável | Descrição |
-| --- | --- | --- |
-| `iVar1` / `fVar10` | $W_{screen}$ | Largura da resolução atual da tela |
-| `iVar2` / `fVar11` | $H_{screen}$ | Altura da resolução atual da tela |
-| `iVar3` | $W_{img}$ | Largura nativa da imagem de fundo |
-| `iVar6` | $H_{img}$ | Altura nativa da imagem de fundo |
-| `offset +0x8` | $Anchor_X$ | Ponto de ancoragem horizontal da imagem no arquivo de metadados |
-| `offset +0xC` | $Anchor_Y$ | Ponto de ancoragem vertical da imagem no arquivo de metadados |
+| Variável | Descrição |
+| --- | --- |
+| $W_{screen}$ | Largura da resolução atual da tela |
+| $H_{screen}$ | Altura da resolução atual da tela |
+| $W_{img}$ | Largura nativa da imagem de fundo |
+| $H_{img}$ | Altura nativa da imagem de fundo |
+| $Anchor_X$ | Ponto de ancoragem horizontal da imagem no arquivo de metadados |
+| $Anchor_Y$ | Ponto de ancoragem vertical da imagem no arquivo de metadados |
 
 Calcula-se o **Aspect Ratio da Tela**:
 
