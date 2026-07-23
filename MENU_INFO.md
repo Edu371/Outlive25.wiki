@@ -7,6 +7,7 @@
 ```
 
 ### Screen (76 bytes)
+> As 6 primeiras tem a imagem hardcoded no jogo para LOAD_GRAPH na seguinte ordem (3, 2, 7, 4, 5, 6) e anchor_x/y na seção [CONST_MENU] seguindo a mesma ordem
 ```
 0-3:   image_id          (-1 = LOAD_GRAPH, 0=GRAPH_MENU_TELA)
 4-7:   unk ?
@@ -28,7 +29,7 @@
 68-71: anim1_height
 72-75: anim2_height
 ```
-
+ 
 ### Menu (212 bytes)
 ```
 0-95:    text_portuguese
@@ -171,3 +172,4 @@ Esta ramificação é usada quando a imagem original do jogo foi desenhada para 
 > 3. Se a imagem for mais alta que a tela, ela usa o ponto $Anchor_Y$ da imagem para decidir **quanto da parte superior/inferior cortar** (Pan & Scan).
 > 
 >
+***
